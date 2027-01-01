@@ -12,9 +12,7 @@ export function renderActivationModal(onActivated) {
     <div class="modal-backdrop">
       <div class="modal-sheet">
         <div style="text-align:center;margin-bottom:14px;">
-          <div style="width:52px;height:52px;border-radius:14px;background:var(--emerald-100);color:var(--forest-900);display:inline-flex;align-items:center;justify-content:center;margin-bottom:8px;">
-            ${ICONS.shield(26)}
-          </div>
+          <img src="./public/logo.png" alt="Haryana CET Pro" style="width:72px;height:72px;border-radius:16px;margin:0 auto 10px;display:block;box-shadow:var(--shadow-sm);" />
           <h2>${escapeHtml(t.activateTitle)}</h2>
           <p class="small" style="margin-top:4px;">${escapeHtml(t.activateSub)}</p>
         </div>

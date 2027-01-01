@@ -1,8 +1,9 @@
-const CACHE_NAME = 'hssc-group-d-v3';
+const CACHE_NAME = 'haryana-cet-pro-v4';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './public/logo.png',
   './public/icon-192.png',
   './public/icon-512.png',
   './css/tokens.css',

@@ -56,7 +56,7 @@ export function initInstallPrompt(onPromptReady) {
     showToast(
       state.settings.language === 'hi'
         ? 'ऐप सफलतापूर्वक इंस्टॉल हो गया!'
-        : 'HSSC Group D Pro installed!'
+        : 'Haryana CET Pro installed!'
     );
   });
 }
@@ -79,7 +79,7 @@ export function openManualInstallGuide() {
           <button type="button" class="btn btn-outline btn-sm" id="inst-guide-close">${ICONS.x(16)}</button>
         </div>
         <div style="display:flex;align-items:center;gap:12px;margin:8px 0 12px;">
-          <img src="./public/icon-192.png" alt="App icon" style="width:48px;height:48px;border-radius:12px;flex-shrink:0;" />
+          <img src="./public/icon-192.png" alt="Haryana CET Pro" style="width:48px;height:48px;border-radius:12px;flex-shrink:0;" />
           <div class="small">
             ${
               ios
@@ -133,10 +133,10 @@ export function maybeShowInstallBanner() {
   banner.id = 'install-banner';
   banner.className = 'install-banner';
   banner.innerHTML = `
-    <img src="./public/icon-192.png" alt="HSSC Group D Pro" class="install-banner-icon" />
+    <img src="./public/icon-192.png" alt="Haryana CET Pro" class="install-banner-icon" />
     <div style="flex:1;min-width:0;">
       <div style="font-size:0.88rem;font-weight:800;color:var(--forest-900);line-height:1.2;">
-        ${escapeHtml(hi ? 'ऐप इंस्टॉल करें' : 'Install HSSC Group D Pro')}
+        ${escapeHtml(hi ? 'ऐप इंस्टॉल करें' : 'Install Haryana CET Pro')}
       </div>
       <div class="small" style="line-height:1.25;margin-top:2px;">
         ${escapeHtml(hi ? 'ऑफ़लाइन टेस्ट व फ़ुल-स्क्रीन मोड के लिए होम स्क्रीन पर जोड़ें।' : 'Add to home screen for offline & fullscreen mock tests.')}

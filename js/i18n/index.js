@@ -1,5 +1,5 @@
 const EN = {
-  appName: 'HSSC Group D Pro',
+  appName: 'Haryana CET Pro',
   offlineReady: 'Offline Ready',
   navHome: 'Home',
   navHistory: 'History',
@@ -76,14 +76,14 @@ const EN = {
   exportJson: 'Export Attempts JSON',
   importJson: 'Import Backup JSON',
   clearHistory: 'Clear Attempt History',
-  activateTitle: 'Activate HSSC Group D Pro',
+  activateTitle: 'Activate Haryana CET Pro',
   activateSub: 'Enter your 12-character license key (format: HSSC-XXXX-XXXX) to unlock offline access on this device.',
   activateBtn: 'Activate Offline Access',
   demoHint: 'Demo key enabled for testing:',
 };
 
 const HI = {
-  appName: 'HSSC Group D Pro',
+  appName: 'Haryana CET Pro',
   offlineReady: 'ऑफ़लाइन तैयार',
   navHome: 'होम',
   navHistory: 'इतिहास',
@@ -160,7 +160,7 @@ const HI = {
   exportJson: 'प्रयास JSON एक्सपोर्ट करें',
   importJson: 'बैकअप JSON इम्पोर्ट करें',
   clearHistory: 'इतिहास साफ़ करें',
-  activateTitle: 'HSSC Group D Pro सक्रिय करें',
+  activateTitle: 'Haryana CET Pro सक्रिय करें',
   activateSub: 'इस डिवाइस पर ऑफ़लाइन एक्सेस के लिए 12-अक्षरों की लाइसेंस कुंजी (HSSC-XXXX-XXXX) दर्ज करें।',
   activateBtn: 'ऑफ़लाइन एक्सेस सक्रिय करें',
   demoHint: 'टेस्टिंग के लिए डेमो की:',

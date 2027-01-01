@@ -1,6 +1,6 @@
 {
-  "name": "HSSC Group D Mock Prep",
-  "short_name": "HSSC D Pro",
+  "name": "Haryana CET Pro",
+  "short_name": "Haryana CET Pro",
   "description": "Offline-first Haryana CET Group D mock tests with authentic 5th-bubble scoring and detailed bilingual reports.",
   "start_url": "./index.html",
   "scope": "./",

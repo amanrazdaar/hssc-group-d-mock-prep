@@ -265,7 +265,7 @@ function renderApp() {
   root.innerHTML = `
     <header class="app-header">
       <button type="button" class="header-brand" id="hdr-home">
-        <span class="header-badge-icon">HD</span>
+        <img src="./public/logo.png" alt="Haryana CET Pro" class="header-logo" />
         <div style="min-width:0;">
           <div class="header-title">${escapeHtml(t.appName)}</div>
           <div class="header-sub">${ICONS.wifiOff(12)} ${escapeHtml(t.offlineReady)}</div>
