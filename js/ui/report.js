@@ -1,4 +1,4 @@
-import { MOCK_TESTS } from '../data/mockTest01.js';
+import { MOCK_TESTS } from '../data/mockTests.js';
 import { SECTION_MAP } from '../data/sections.js';
 import { QUALIFY_THRESHOLD } from '../engine/examEngine.js';
 import { getT } from '../i18n/index.js';

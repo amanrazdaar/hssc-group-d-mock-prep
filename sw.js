@@ -1,4 +1,4 @@
-const CACHE_NAME = 'haryana-cet-pro-v5';
+const CACHE_NAME = 'haryana-cet-pro-v6';
 const ASSETS = [
   './',
   './index.html',
@@ -17,6 +17,8 @@ const ASSETS = [
   './js/engine/licenseEngine.js',
   './js/data/sections.js',
   './js/data/mockTest01.js',
+  './js/data/mockTest02.js',
+  './js/data/mockTests.js',
   './js/ui/store.js',
   './js/ui/home.js',
   './js/ui/exam.js',

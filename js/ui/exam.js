@@ -1,4 +1,4 @@
-import { MOCK_TESTS } from '../data/mockTest01.js';
+import { MOCK_TESTS } from '../data/mockTests.js';
 import { SECTIONS, SECTION_MAP } from '../data/sections.js';
 import { getT } from '../i18n/index.js';
 import { ICONS } from '../utils/icons.js';

@@ -1,30 +1,35 @@
 import assert from 'node:assert/strict';
 import test from 'node:test';
+import { MOCK_TESTS, TOTAL_BANK_QUESTIONS } from '../js/data/mockTests.js';
 import { MOCK_TEST_01 } from '../js/data/mockTest01.js';
 import { SECTIONS } from '../js/data/sections.js';
 import { evaluateAttempt, aggregateWeakTopics } from '../js/engine/examEngine.js';
 import { isValidKeyFormat, verifyAndBindKey, LICENSE_CONFIG } from '../js/engine/licenseEngine.js';
 
-test('MOCK_TEST_01 has exact 100 questions and official 7-section counts', () => {
-  assert.equal(MOCK_TEST_01.questions.length, 100);
-  const ids = new Set();
-  const counts = Object.fromEntries(SECTIONS.map((s) => [s.id, 0]));
+test('All mock tests have exact 100 questions, official 7-section counts, and unique global IDs', () => {
+  assert.equal(TOTAL_BANK_QUESTIONS, MOCK_TESTS.length * 100);
+  const globalIds = new Set();
 
-  for (const q of MOCK_TEST_01.questions) {
-    assert.ok(!ids.has(q.id), `Duplicate ID: ${q.id}`);
-    ids.add(q.id);
-    assert.ok(q.section in counts, `Unknown section: ${q.section}`);
-    counts[q.section] += 1;
-    assert.ok(q.question.en && q.question.hi, `Missing bilingual question for ${q.id}`);
-    assert.ok(['A', 'B', 'C', 'D'].includes(q.correctOption), `Invalid answer for ${q.id}`);
-    assert.ok(q.explanation.en && q.explanation.hi, `Missing bilingual explanation for ${q.id}`);
-    for (const k of ['A', 'B', 'C', 'D']) {
-      assert.ok(q.options[k]?.en && q.options[k]?.hi, `Missing option ${k} for ${q.id}`);
+  for (const mockTest of MOCK_TESTS) {
+    assert.equal(mockTest.questions.length, 100, `${mockTest.id} should have 100 questions`);
+    const counts = Object.fromEntries(SECTIONS.map((s) => [s.id, 0]));
+
+    for (const q of mockTest.questions) {
+      assert.ok(!globalIds.has(q.id), `Duplicate ID across bank: ${q.id}`);
+      globalIds.add(q.id);
+      assert.ok(q.section in counts, `Unknown section: ${q.section}`);
+      counts[q.section] += 1;
+      assert.ok(q.question.en && q.question.hi, `Missing bilingual question for ${q.id}`);
+      assert.ok(['A', 'B', 'C', 'D'].includes(q.correctOption), `Invalid answer for ${q.id}`);
+      assert.ok(q.explanation.en && q.explanation.hi, `Missing bilingual explanation for ${q.id}`);
+      for (const k of ['A', 'B', 'C', 'D']) {
+        assert.ok(q.options[k]?.en && q.options[k]?.hi, `Missing option ${k} for ${q.id}`);
+      }
     }
-  }
 
-  for (const s of SECTIONS) {
-    assert.equal(counts[s.id], s.count, `Section ${s.id} count mismatch`);
+    for (const s of SECTIONS) {
+      assert.equal(counts[s.id], s.count, `${mockTest.id} section ${s.id} count mismatch`);
+    }
   }
 });
 

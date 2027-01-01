@@ -1,4 +1,4 @@
-import { MOCK_TESTS } from './data/mockTest01.js';
+import { MOCK_TESTS } from './data/mockTests.js';
 import {
   clearAllAttempts,
   clearDraft,
