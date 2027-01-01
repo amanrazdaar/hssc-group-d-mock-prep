@@ -1,8 +1,10 @@
-const CACHE_NAME = 'hssc-group-d-v1';
+const CACHE_NAME = 'hssc-group-d-v2';
 const ASSETS = [
   './',
   './index.html',
   './manifest.webmanifest',
+  './public/icon-192.png',
+  './public/icon-512.png',
   './css/tokens.css',
   './css/base.css',
   './css/components.css',
