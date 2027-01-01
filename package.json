@@ -1,0 +1,16 @@
+{
+  "name": "hssc-group-d-mock-prep",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "HSSC Group D Mock Prep — Offline-first Haryana CET Group D mock test and evaluation PWA, ready for Capacitor Android packaging.",
+  "scripts": {
+    "start": "python3 -m http.server 8081 --bind 0.0.0.0",
+    "test": "node --test tests/exam-engine.test.mjs",
+    "validate:bank": "node scripts/validate-bank.mjs",
+    "build:www": "node scripts/build-www.mjs"
+  },
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}

@@ -1,0 +1,57 @@
+const CACHE_NAME = 'hssc-group-d-v1';
+const ASSETS = [
+  './',
+  './index.html',
+  './manifest.webmanifest',
+  './css/tokens.css',
+  './css/base.css',
+  './css/components.css',
+  './js/app.js',
+  './js/utils/icons.js',
+  './js/i18n/index.js',
+  './js/db/storage.js',
+  './js/engine/examEngine.js',
+  './js/engine/licenseEngine.js',
+  './js/data/sections.js',
+  './js/data/mockTest01.js',
+  './js/ui/store.js',
+  './js/ui/home.js',
+  './js/ui/exam.js',
+  './js/ui/report.js',
+  './js/ui/history.js',
+  './js/ui/weakTopics.js',
+  './js/ui/license.js',
+  './js/ui/activation.js',
+];
+
+self.addEventListener('install', (event) => {
+  event.waitUntil(
+    caches.open(CACHE_NAME).then((cache) => cache.addAll(ASSETS)).then(() => self.skipWaiting())
+  );
+});
+
+self.addEventListener('activate', (event) => {
+  event.waitUntil(
+    caches.keys().then((keys) =>
+      Promise.all(keys.filter((k) => k !== CACHE_NAME).map((k) => caches.delete(k)))
+    ).then(() => self.clients.claim())
+  );
+});
+
+self.addEventListener('fetch', (event) => {
+  if (event.request.method !== 'GET') return;
+  event.respondWith(
+    caches.match(event.request).then((cached) =>
+      cached ||
+      fetch(event.request)
+        .then((res) => {
+          if (res && res.status === 200 && res.type === 'basic') {
+            const copy = res.clone();
+            caches.open(CACHE_NAME).then((c) => c.put(event.request, copy));
+          }
+          return res;
+        })
+        .catch(() => caches.match('./index.html'))
+    )
+  );
+});

@@ -1,0 +1,13 @@
+{
+  "appId": "com.amanrazdaar.hsscgroupd",
+  "appName": "HSSC Group D Pro",
+  "webDir": "www",
+  "server": {
+    "androidScheme": "https"
+  },
+  "plugins": {
+    "PrivacyScreen": {
+      "enable": true
+    }
+  }
+}
