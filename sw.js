@@ -1,4 +1,4 @@
-const CACHE_NAME = 'hssc-group-d-v2';
+const CACHE_NAME = 'hssc-group-d-v3';
 const ASSETS = [
   './',
   './index.html',
@@ -24,6 +24,7 @@ const ASSETS = [
   './js/ui/weakTopics.js',
   './js/ui/license.js',
   './js/ui/activation.js',
+  './js/ui/installPrompt.js',
 ];
 
 self.addEventListener('install', (event) => {

@@ -45,7 +45,10 @@ export function renderLicenseView(container, actions) {
       </div>
 
       <div style="padding-top:12px;display:flex;flex-direction:column;gap:8px;">
-        <button type="button" class="btn btn-primary btn-block" id="btn-export-json">
+        <button type="button" class="btn btn-primary btn-block" id="btn-install-app">
+          ${ICONS.download(17)} ${escapeHtml(lang === 'hi' ? 'होम स्क्रीन पर इंस्टॉल करें' : 'Install App / Add to Home Screen')}
+        </button>
+        <button type="button" class="btn btn-outline btn-block" id="btn-export-json">
           ${ICONS.download(17)} ${escapeHtml(t.exportJson)}
         </button>
         <label class="btn btn-outline btn-block" style="cursor:pointer;">
@@ -75,6 +78,7 @@ export function renderLicenseView(container, actions) {
   });
   container.querySelector('#lic-cat-general')?.addEventListener('click', () => actions.setCategory('general'));
   container.querySelector('#lic-cat-reserved')?.addEventListener('click', () => actions.setCategory('reserved'));
+  container.querySelector('#btn-install-app')?.addEventListener('click', () => actions.installApp());
   container.querySelector('#btn-export-json')?.addEventListener('click', () => actions.exportBackup());
   container.querySelector('#input-import-json')?.addEventListener('change', (e) => {
     const file = e.target.files?.[0];

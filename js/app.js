@@ -23,6 +23,12 @@ import { renderHistoryView } from './ui/history.js';
 import { renderWeakTopicsView } from './ui/weakTopics.js';
 import { renderLicenseView } from './ui/license.js';
 import { renderActivationModal } from './ui/activation.js';
+import {
+  initInstallPrompt,
+  maybeShowInstallBanner,
+  removeInstallBanner,
+  triggerInstall,
+} from './ui/installPrompt.js';
 
 function recordCurrentQuestionTime() {
   if (state.route !== 'exam' || !state.draft || !state.questionEnterAt) return;
@@ -242,6 +248,10 @@ const actions = {
     renderApp();
     showToast('Attempt history cleared.');
   },
+
+  installApp() {
+    return triggerInstall();
+  },
 };
 
 function renderApp() {
@@ -320,6 +330,7 @@ function renderApp() {
   });
 
   const main = root.querySelector('#main-view');
+  if (state.route === 'exam') removeInstallBanner();
   if (state.route === 'home') renderHomeView(main, actions);
   else if (state.route === 'exam') renderExamView(main, actions);
   else if (state.route === 'report') renderReportView(main, actions);
@@ -338,6 +349,7 @@ function registerServiceWorker() {
 }
 
 async function bootstrap() {
+  initInstallPrompt(() => maybeShowInstallBanner());
   state.settings = await loadSettings();
   state.deviceId = await getDeviceId();
   state.attempts = await listAttempts();
@@ -359,7 +371,10 @@ async function bootstrap() {
       await saveSettings(state.settings).catch(() => {});
       renderApp();
       showToast('Offline license activated!');
+      setTimeout(() => maybeShowInstallBanner(), 600);
     });
+  } else {
+    setTimeout(() => maybeShowInstallBanner(), 800);
   }
 }
 
